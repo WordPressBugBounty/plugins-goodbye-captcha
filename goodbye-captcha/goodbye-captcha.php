@@ -10,7 +10,7 @@
  * Plugin Name: WPBruiser Security - No CAPTCHA Anti-Spam & Login Protection
  * Plugin URI: https://www.wpzoom.com/plugins/wpbruiser/
  * Description: Security and anti-spam without CAPTCHA. Stops spam bots on your forms, limits login attempts and hardens WordPress, with an invisible check and no third-party service.
- * Version: 3.7.1
+ * Version: 3.7.2
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: WPZOOM
@@ -29,7 +29,7 @@ if(!class_exists('GoodByeCaptcha', false))
 	class GoodByeCaptcha
 	{
 		
-		CONST PLUGIN_VERSION    = '3.7.1';
+		CONST PLUGIN_VERSION    = '3.7.2';
 		// PLUGIN_SLUG is also the prefix for option keys and admin menu slugs, so it
 		// must keep its historical value or existing installs lose their settings.
 		// The text domain is separate and must equal the WordPress.org slug.
@@ -65,6 +65,8 @@ if(!class_exists('GoodByeCaptcha', false))
 			'GdbcReportsAdminPage'        => '/engine/admin/pages/GdbcReportsAdminPage.php',
 			'GdbcCheckupAdminPage'        => '/engine/admin/pages/GdbcCheckupAdminPage.php',
 			'GdbcWelcomeAdminPage'        => '/engine/admin/pages/GdbcWelcomeAdminPage.php',
+			'GdbcAiAdminPage'             => '/engine/admin/pages/GdbcAiAdminPage.php',
+			'GdbcAbilities'               => '/engine/GdbcAbilities.php',
 			'GdbcAdminNotice'             => '/engine/admin/GdbcAdminNotice.php',
 			'GdbcDbAccessController'      => '/engine/db-access/GdbcDbAccessController.php',
 			'GdbcBruteGuardian'           => '/engine/GdbcBruteGuardian.php',
@@ -203,6 +205,10 @@ if(!class_exists('GoodByeCaptcha', false))
 
 	require_once dirname(__FILE__) . '/engine/wpbruiser-extension-api.php';
 
+	// Offers the free WPZOOM AI Connect plugin on the AI screen. Shared by WPZOOM
+	// products: the newest copy on the site declares the class on `init`.
+	require_once dirname(__FILE__) . '/includes/class-wpzoom-ai-connect-installer.php';
+
 
 	if (defined('ABSPATH'))
 	{
@@ -231,5 +237,8 @@ if(!class_exists('GoodByeCaptcha', false))
 		add_action('pre_uninstall_plugin', array('GoodByeCaptcha', 'onPreUninstallPlugin'));
 
 		add_action('plugins_loaded', array('GoodByeCaptcha', 'startRunning'), 0);
+
+		// Abilities for AI assistants (WordPress 6.9+ Abilities API).
+		GdbcAbilities::init();
 	}
 }
